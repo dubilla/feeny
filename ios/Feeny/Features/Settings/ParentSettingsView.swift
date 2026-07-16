@@ -5,6 +5,7 @@ import SwiftUI
 struct ParentSettingsView: View {
     @Environment(ProgressStore.self) private var progressStore
     @Environment(ContentStore.self) private var contentStore
+    @Environment(ContentSyncService.self) private var syncService
     @Environment(SpeechService.self) private var speech
     @Environment(SoundEffects.self) private var sounds
     @Environment(\.dismiss) private var dismiss
@@ -45,6 +46,25 @@ struct ParentSettingsView: View {
                 }
 
                 Section {
+                    LabeledContent("Lessons", value: lastUpdatedText)
+                    Button {
+                        Task { await syncService.refreshIfNeeded(force: true) }
+                    } label: {
+                        if case .syncing = syncService.status {
+                            Label("Checking…", systemImage: "arrow.triangle.2.circlepath")
+                        } else {
+                            Label("Check for updates", systemImage: "arrow.triangle.2.circlepath")
+                        }
+                    }
+                    .disabled(syncService.status == .syncing)
+                    .accessibilityIdentifier("settings-check-updates")
+                } header: {
+                    Text("Content")
+                } footer: {
+                    Text(contentFooter)
+                }
+
+                Section {
                     LabeledContent("Profile", value: progressStore.activeProfile?.name ?? "—")
                     LabeledContent("Total XP", value: "\(progressStore.totalXP)")
                     LabeledContent(
@@ -80,6 +100,28 @@ struct ParentSettingsView: View {
                 Button("Cancel", role: .cancel) {}
             }
         }
+    }
+
+    /// "Today", "Yesterday", or a plain date — never "never": the app ships
+    /// with bundled lessons, so there is always something to play offline.
+    private static let lastUpdatedFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateStyle = .medium
+        f.timeStyle = .none
+        f.doesRelativeDateFormatting = true
+        return f
+    }()
+
+    private var lastUpdatedText: String {
+        guard let last = syncService.lastSyncAt else { return "Included with the app" }
+        return "Updated \(Self.lastUpdatedFormatter.string(from: last))"
+    }
+
+    private var contentFooter: String {
+        if case .failed = syncService.status {
+            return "Couldn't check for new lessons right now. Your child can keep playing everything that's already here."
+        }
+        return "Lessons update automatically over Wi-Fi. Everything works offline, so your child can always keep playing."
     }
 
     @ViewBuilder

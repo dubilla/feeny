@@ -34,7 +34,7 @@ Warm paper, ink-purple type, jewel accents, rounded geometry, characters drawn a
 
 ## The slices
 
-### [ ] 🚀 Slice 1: North Star — Subject Home sets the bar
+### [x] 🚀 Slice 1: North Star — Subject Home sets the bar
 
 **User Value**: The first screen a family sees every day looks like a designed product: real display typography, vector subject emblems (no 🔢/📚), a composed layout with intentional rhythm.
 
@@ -50,7 +50,7 @@ Warm paper, ink-purple type, jewel accents, rounded geometry, characters drawn a
 
 ---
 
-### [ ] 🚀 Slice 2: Feeny, the mascot — and the character pipeline
+### [x] 🚀 Slice 2: Feeny, the mascot — and the character pipeline
 
 **User Value**: The app has a face. A designed hero character greets the kid on home, keeps them company on the skill map (replacing the generic emoji companion), and stands ready for celebrations — the beginning of character IP a parent recognizes on sight.
 
@@ -64,7 +64,7 @@ Warm paper, ink-purple type, jewel accents, rounded geometry, characters drawn a
 
 ---
 
-### [ ] 🚀 Slice 3: The icon on the home screen
+### [x] 🚀 Slice 3: The icon on the home screen
 
 **User Value**: The single highest-leverage taste surface: an app icon featuring Feeny that survives sitting next to Duolingo, plus a designed static launch screen. Every TestFlight session from here on runs under the new brand.
 
@@ -76,7 +76,7 @@ Warm paper, ink-purple type, jewel accents, rounded geometry, characters drawn a
 
 ---
 
-### [ ] 🚀 Slice 4: Feenlings become real — starters + the hatch
+### [x] 🚀 Slice 4: Feenlings become real — starters + the hatch
 
 **User Value**: The collectibles kids hatch are bespoke characters, not OS emoji. The egg-hatch ceremony — our single most shareable moment — reveals an animated creature worth the three taps.
 
@@ -91,7 +91,7 @@ Warm paper, ink-purple type, jewel accents, rounded geometry, characters drawn a
 
 ---
 
-### [ ] 🚀 Slice 5: First impressions — profiles and avatars
+### [x] 🚀 Slice 5: First impressions — profiles and avatars
 
 **User Value**: The very first screens a family ever sees ("Who's playing?", the create wizard) are designed: kids build an avatar from Feenling-style faces and colors instead of picking one of 12 emoji.
 
@@ -105,7 +105,7 @@ Warm paper, ink-purple type, jewel accents, rounded geometry, characters drawn a
 
 ---
 
-### [ ] 🚀 Slice 6: Placement as a story — the Warm-Up Adventure
+### [x] 🚀 Slice 6: Placement as a story — the Warm-Up Adventure
 
 **User Value**: A brand-new kid's first five minutes (placement quiz) feels like Feeny personally showing them around — mascot guide, designed interludes, a warm "You're all set!" arrival — instead of a 🧭-emoji quiz.
 
@@ -118,7 +118,7 @@ Warm paper, ink-purple type, jewel accents, rounded geometry, characters drawn a
 
 ---
 
-### [ ] 🚀 Slice 7: The quiet states
+### [x] 🚀 Slice 7: The quiet states
 
 **User Value**: The unglamorous moments a design lead actually audits: first launch offline (bundled packs), content loading, sync-failed on the skill map, empty collection. Each gets a designed, warm, Feeny-voiced state instead of default spinners and silence.
 

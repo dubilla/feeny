@@ -111,25 +111,16 @@ struct SkillMapView: View {
 
     // MARK: - Pieces
 
+    @ViewBuilder
     private var loadingState: some View {
-        VStack(spacing: 20) {
-            ProgressView().controlSize(.large)
-            Text("Getting your adventure ready…")
-                .font(Theme.body(24))
-                .foregroundStyle(Theme.ink.opacity(0.7))
-            if case .failed = syncService.status {
-                Button {
-                    Task { await syncService.refreshIfNeeded(force: true) }
-                } label: {
-                    Text("Try Again")
-                        .font(Theme.title(24))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 40)
-                        .frame(height: Theme.minTouchTarget)
-                        .background(Capsule().fill(Theme.accent))
-                }
-                .buttonStyle(SquishyButtonStyle())
+        // With nothing cached (bundled packs failed to load AND sync failed),
+        // be honest and offer a retry. Otherwise Feeny keeps them company.
+        if case .failed = syncService.status {
+            FeenyOfflineState {
+                Task { await syncService.refreshIfNeeded(force: true) }
             }
+        } else {
+            FeenyLoadingState(message: "Getting your adventure ready…")
         }
     }
 

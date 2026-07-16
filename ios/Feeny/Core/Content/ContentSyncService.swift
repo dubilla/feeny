@@ -14,12 +14,23 @@ final class ContentSyncService {
     }
 
     private(set) var status: Status = .idle
-    private(set) var lastSyncAt: Date?
+
+    /// Persisted so the parent "last updated" line and the 24h throttle both
+    /// survive relaunch — an in-memory value would reset to "never" every
+    /// cold start and make the honesty line a placebo.
+    private(set) var lastSyncAt: Date? {
+        didSet {
+            UserDefaults.standard.set(lastSyncAt, forKey: Self.lastSyncKey)
+        }
+    }
+
+    private static let lastSyncKey = "content.lastSyncAt"
 
     private let contentStore: ContentStore
 
     init(contentStore: ContentStore) {
         self.contentStore = contentStore
+        self.lastSyncAt = UserDefaults.standard.object(forKey: Self.lastSyncKey) as? Date
     }
 
     /// Throttled to once per day unless `force` — call freely on foreground.

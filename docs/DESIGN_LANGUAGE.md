@@ -122,6 +122,27 @@ species within a family vary by palette/detail; rarity is spent on animation
 and effects, never new geometry. Feeny's silhouette (egg body + sprout) is
 reserved for the mascot.
 
+## Quiet states (`ios/Feeny/Core/UI/QuietStates.swift`, Slice 7)
+
+The unglamorous moments get the same warmth as everything else — never a
+stock spinner, raw error, or dead end.
+
+- **Loading** → `FeenyLoadingState`: Feeny (idle pose) + warm line + three
+  sequenced bobbing dots (decorative; still under Reduce Motion). Used on
+  Subject Home and the skill map while packs load.
+- **Offline / sync-failed** → `FeenyOfflineState`: only reachable with
+  *nothing cached* (bundled packs normally prevent it). Feeny + "Can't reach
+  the internet / Let's try again in a moment" + one big Try-Again. Never red.
+- **Offline honesty for parents** → `ParentSettingsView` "Content" section:
+  last-updated line + Check-for-updates; footer states plainly that
+  everything works offline. Kids never see sync machinery; grown-ups get the
+  honest status.
+- **Empty collection** → `CollectionView` shows a warm Feeny invitation
+  ("No Feenlings yet! Play lessons to earn eggs…") instead of a grey grid,
+  only when nothing is hatched and no egg waits.
+
+Voice: kid-facing copy is warm/simple; parent-facing copy is confident/plain.
+
 ## Review ritual
 
 Screenshots via `ScreenshotUtility` (`/tmp/feeny-*.png`, portrait +

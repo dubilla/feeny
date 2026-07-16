@@ -28,10 +28,13 @@ struct SubjectHomeView: View {
                     header
                     if contentStore.packs.isEmpty {
                         Spacer()
-                        ProgressView().controlSize(.large)
-                        Text("Getting your adventures ready…")
-                            .font(Theme.body(24))
-                            .foregroundStyle(Theme.ink.opacity(0.7))
+                        if case .failed = syncService.status {
+                            FeenyOfflineState {
+                                Task { await syncService.refreshIfNeeded(force: true) }
+                            }
+                        } else {
+                            FeenyLoadingState()
+                        }
                     } else {
                         Spacer()
                         subjectCards
@@ -44,9 +47,13 @@ struct SubjectHomeView: View {
             // Feeny stands at the page's edge and waves hello — the face of
             // the app, first thing every day (idle + blinks after).
             .overlay(alignment: .bottomLeading) {
-                FeenyMascot(pose: .wave, size: 170)
-                    .padding(.leading, Theme.Space.xxl)
-                    .padding(.bottom, Theme.Space.l)
+                // Hidden while loading — the loading state has its own Feeny,
+                // and two mascots at once reads as a bug.
+                if !contentStore.packs.isEmpty {
+                    FeenyMascot(pose: .wave, size: 170)
+                        .padding(.leading, Theme.Space.xxl)
+                        .padding(.bottom, Theme.Space.l)
+                }
             }
             .navigationDestination(for: String.self) { subjectId in
                 SkillMapView(subjectId: subjectId)

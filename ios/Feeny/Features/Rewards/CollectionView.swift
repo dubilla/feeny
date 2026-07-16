@@ -26,6 +26,10 @@ struct CollectionView: View {
                 VStack(spacing: 28) {
                     header
                     pendingEggs
+                    if progressStore.ownedFeenlingCounts.isEmpty
+                        && progressStore.pendingEggSubjectIds.isEmpty {
+                        emptyEncouragement
+                    }
                     ForEach(subjectIds, id: \.self) { subjectId in
                         section(for: subjectId)
                     }
@@ -106,6 +110,28 @@ struct CollectionView: View {
             .accessibilityIdentifier("pending-egg-banner")
             .accessibilityAddTraits(.isButton)
         }
+    }
+
+    /// Shown when nothing is hatched and no egg waits — a warm invitation,
+    /// not an empty grid. Feeny points the kid back to playing.
+    private var emptyEncouragement: some View {
+        HStack(spacing: Theme.Space.l) {
+            FeenyMascot(pose: .idle, size: 120)
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                Text("No Feenlings yet!")
+                    .font(Theme.title(30))
+                    .foregroundStyle(Theme.ink)
+                Text("Play lessons to earn eggs. Every egg hatches into a new friend for your album.")
+                    .font(Theme.body(20))
+                    .foregroundStyle(Theme.ink.opacity(0.6))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+        }
+        .padding(Theme.Space.l)
+        .background(RoundedRectangle(cornerRadius: Theme.Radius.l).fill(Theme.card))
+        .shadow(color: .black.opacity(0.06), radius: 8, y: 4)
+        .accessibilityIdentifier("collection-empty")
     }
 
     private func section(for subjectId: String) -> some View {
